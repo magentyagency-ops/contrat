@@ -3,7 +3,7 @@ import { getAllContracts, saveContract } from '../../lib/db';
 import { Contract } from '../../types';
 
 export async function GET() {
-  const contracts = getAllContracts();
+  const contracts = await getAllContracts();
   return NextResponse.json(contracts);
 }
 
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
       auditTrail: null
     };
 
-    saveContract(newContract);
+    await saveContract(newContract);
 
     return NextResponse.json(newContract);
   } catch (error: any) {

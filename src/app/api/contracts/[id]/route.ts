@@ -6,7 +6,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const contract = getContract(id);
+  const contract = await getContract(id);
 
   if (!contract) {
     return NextResponse.json(

@@ -8,7 +8,7 @@ export async function POST(
 ) {
   try {
     const { id } = await params;
-    const contract = getContract(id);
+    const contract = await getContract(id);
 
     if (!contract) {
       return NextResponse.json(
@@ -62,7 +62,7 @@ export async function POST(
       timestamp
     };
 
-    saveContract(contract);
+    await saveContract(contract);
 
     return NextResponse.json(contract);
   } catch (error: any) {
