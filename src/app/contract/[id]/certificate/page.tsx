@@ -165,6 +165,31 @@ export default function CertificatePage() {
           </div>
         </section>
 
+        <section style={{ marginBottom: '2.5rem' }}>
+          <div className="cert-label" style={{ marginBottom: '0.75rem' }}>Contenu du document signé</div>
+          <div 
+            className="document-paper-wrapper" 
+            style={{ 
+              boxShadow: 'none', 
+              border: '1px solid var(--border-light)', 
+              borderRadius: '8px', 
+              overflow: 'hidden' 
+            }}
+          >
+            <div 
+              className="document-body" 
+              style={{ 
+                maxHeight: '350px', 
+                fontSize: '0.95rem', 
+                lineHeight: '1.6', 
+                padding: '1.5rem', 
+                background: '#fafbfd' 
+              }}
+              dangerouslySetInnerHTML={{ __html: contract.contentHtml }}
+            />
+          </div>
+        </section>
+
         <section className="security-seal">
           <div className="seal-icon">🛡️</div>
           <div>
